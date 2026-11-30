@@ -27,8 +27,9 @@ shutil.rmtree('www', ignore_errors=True)
 os.makedirs('www')
 for f in ('index.html', 'manifest.webmanifest', 'vocal-worklet.js', 'sep-worker.js', 'live.js'):
     shutil.copy(f, 'www')
-for d in ('fonts', 'icons', 'lib', 'vendor', 'models'):
-    shutil.copytree(d, os.path.join('www', d))
+for d in ('fonts', 'icons', 'lib', 'vendor', 'models', 'samples'):   # samples/ = violin recordings (optional folder)
+    if d != 'samples' or os.path.isdir(d):
+        shutil.copytree(d, os.path.join('www', d))
 
 # 1b) Capacitor's JavaScript runtime (defines Capacitor.registerPlugin / convertFileSrc). The native side only injects a tiny
 #     bridge. If this runtime cannot be added the app still works (index.html talks to the bridge directly), so never fail here.

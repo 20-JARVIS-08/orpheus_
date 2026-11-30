@@ -1,0 +1,20 @@
+ORPHEUS sync - copy these files over the same paths in your repo.
+
+ALL platforms (web, Windows, Android share one UI)
+  index.html                       <- the new UI (+ Android download card on phones)
+  sw.js                            <- web cache version v19
+
+WINDOWS app
+  main.js                          <- only change: the app may now serve samples/violin/*  (1 line in registerProtocol)
+  package.json                     <- only change: "samples/**" added to build.files
+
+ANDROID app
+  scripts/android-prepare.py       <- bundles samples/ into the APK
+  android-overlay/*                <- unchanged native code + fixed signing key
+  .github/workflows/android.yml    <- unchanged since last time
+  capacitor.config.json            <- unchanged
+
+WEBSITE (GitHub Pages)
+  .github/workflows/pages.yml      <- also publishes samples/
+
+If your own main.js / package.json changed since orpheus-merged.zip, do not overwrite them: just make the two one-line edits above.

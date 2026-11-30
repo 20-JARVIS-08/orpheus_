@@ -236,7 +236,7 @@ function registerProtocol() {
       return serveMedia(req, p);
     }
     const rel = decodeURIComponent(u.pathname).replace(/^\/+/, '') || 'index.html';
-    if (!/^(index\.html|live\.js|lib\/[\w.-]+|vocal-worklet\.js|sep-worker\.js|models\/[\w.-]+|vendor\/ort\/[\w.-]+|fonts\/[\w.-]+|icons\/[\w.-]+|manifest\.webmanifest)$/.test(rel)) return new Response('not found', { status: 404 });
+    if (!/^(index\.html|live\.js|lib\/[\w.-]+|vocal-worklet\.js|sep-worker\.js|models\/[\w.-]+|vendor\/ort\/[\w.-]+|fonts\/[\w.-]+|icons\/[\w.-]+|samples\/violin\/[\w.-]+|manifest\.webmanifest)$/.test(rel)) return new Response('not found', { status: 404 });
     const r = await net.fetch(pathToFileURL(path.join(__dirname, rel)).toString(), { bypassCustomProtocolHandlers: true });
     /* cross-origin isolation lets the AI engine use several CPU threads */
     const hd = new Headers(r.headers); hd.set('Cross-Origin-Opener-Policy', 'same-origin'); hd.set('Cross-Origin-Embedder-Policy', 'require-corp'); hd.set('Cross-Origin-Resource-Policy', 'same-origin');

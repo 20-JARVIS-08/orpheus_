@@ -44,8 +44,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: ORPHEUS.apk
-      - name: 'Publish to the android-latest pre-release (manual builds, direct APK download)'
-        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+      - name: 'Publish to the android-latest pre-release (the website download button links here)'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: android-latest
